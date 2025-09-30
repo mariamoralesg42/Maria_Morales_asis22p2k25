@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using System.Net;
 using System.Data;
 using System.Data.Odbc;
+using CapaModelo_Seguridad;
+
 
 namespace CapaModelo_Seguridad
 {
@@ -171,5 +173,44 @@ namespace CapaModelo_Seguridad
 
             EjecutarComando(sSql);
         }
+
+
+        public string Insertar(string[] SAlias, bool pkAutoIncrement)
+        {
+            string tabla = SAlias[0];
+            string[] campos = pkAutoIncrement ? SAlias.Skip(2).ToArray() : SAlias.Skip(1).ToArray(); // si es autoinc ignora pk, si no, la incluye
+            string columnas = string.Join(",", campos);
+            string parametros = string.Join(",", campos.Select(c => "?"));
+
+            return $"INSERT INTO {tabla} ({columnas}) VALUES ({parametros})"; // sentencia sql de insertar
+        }
+
+
+        public string Eliminar(string[] SAlias)
+        {
+            string tabla = SAlias[0];
+            string pkCampo = SAlias[1];
+
+            return $"DELETE FROM {tabla} WHERE {pkCampo}=?"; // retorna la sentencia sql de delete
+        }
+
+
+
+        public string Actualizar(string[] SAlias)
+        {
+            string tabla = SAlias[0];
+            string pkCampo = SAlias[1];  // posición pk (llave primaria)
+            string[] campos = SAlias.Skip(2).ToArray(); //los atributos y campos a actualizar
+
+            string set = string.Join(",", campos.Select(c => $"{c}=?")); // genera el set para el update
+
+            return $"UPDATE {tabla} SET {set} WHERE {pkCampo}=?"; // retorna la sentencia sql de update
+        }
+
+
+
+
+
+
     }
 }

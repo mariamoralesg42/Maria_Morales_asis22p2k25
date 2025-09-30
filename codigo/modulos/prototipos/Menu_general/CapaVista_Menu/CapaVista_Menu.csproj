@@ -49,6 +49,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frm_mantenimiento1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_mantenimiento1.Designer.cs">
+      <DependentUpon>frm_mantenimiento1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="identificacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="identificacion.Designer.cs">
+      <DependentUpon>identificacion.cs</DependentUpon>
+    </Compile>
     <Compile Include="MenuGeneral.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -58,6 +70,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frm_mantenimiento1.resx">
+      <DependentUpon>frm_mantenimiento1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="identificacion.resx">
+      <DependentUpon>identificacion.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MenuGeneral.resx">
       <DependentUpon>MenuGeneral.cs</DependentUpon>
     </EmbeddedResource>
